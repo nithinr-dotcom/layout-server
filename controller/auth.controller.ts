@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import { User } from "../model/user.model";
 
 const authController = {
-  register: async (req: Request, res: Response) => {
+  register: async (req: Request, res: Response): Promise<Response | void> => {
     try {
       const { email, password } = req.body;
 
@@ -71,7 +71,7 @@ const authController = {
     }
   },
 
-  login: async (req: Request, res: Response) => {
+  login: async (req: Request, res: Response): Promise<Response | void> => {
     try {
       const { email, password } = req.body;
 

@@ -1,7 +1,7 @@
 import { User } from "../model/user.model";
 import { Request, Response } from "express";
 const userController = {
-  getUsers: async (req: Request, res: Response) => {
+  getUsers: async (req: Request, res: Response): Promise<Response | void> => {
     try {
       // Fetch users from the database
       const users = await User.find({});
