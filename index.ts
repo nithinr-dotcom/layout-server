@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { connectDB } from "./config/database";
 import authRouter from "./route/auth.route";
 import userRouter from "./route/user.route";
+import permissionRouter from "./route/permission.route";
 
 dotenv.config();
 
@@ -31,6 +32,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRouter);
 
 app.use("/api/user", userRouter);
+
+app.use("/api/permission", permissionRouter);
 
 // Health check route
 app.get("/api/health", (_req, res) => {
